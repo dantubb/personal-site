@@ -1,0 +1,346 @@
+/* =========================================================
+   Theme
+   Colours use light-dark(), driven by `color-scheme` on :root.
+   The default follows the OS; the checkbox flips to the opposite.
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --thumb-x: 0px;
+  --press-shift: 0px;
+  --icon: "☀️";
+}
+
+:root:has(#theme-toggle:checked) {
+  color-scheme: dark;
+  --thumb-x: 20px;
+  --press-shift: -6px;
+  --icon: "🌙";
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --thumb-x: 20px;
+    --press-shift: -6px;
+    --icon: "🌙";
+  }
+
+  :root:has(#theme-toggle:checked) {
+    color-scheme: light;
+    --thumb-x: 0px;
+    --press-shift: 0px;
+    --icon: "☀️";
+  }
+}
+
+:root {
+  --bg:        light-dark(#f5f5f7, #000000);
+  --surface:   light-dark(#ffffff, #1c1c1e);
+  --text:      light-dark(#1d1d1f, #f5f5f7);
+  --secondary: light-dark(#6e6e73, #a1a1a6);
+  --accent:    light-dark(#0066cc, #2997ff);
+  --hairline:  light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
+  --bar-bg:    light-dark(rgba(245, 245, 247, 0.72), rgba(22, 22, 23, 0.72));
+  --track:     light-dark(#e9e9eb, #30d158); /* green = dark mode on */
+  --shade:     light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.5));
+  --shade-lg:  light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6));
+  --shadow:    0 2px 12px var(--shade);
+  --shadow-lg: 0 8px 28px var(--shade-lg);
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+          system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.47 var(--font);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   Frosted top bar
+   ========================================================= */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 980px;
+  height: 52px;
+  margin: 0 auto;
+  padding: 0 1.375rem;
+}
+
+.bar-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* iOS-style switch */
+.switch {
+  position: relative;
+  display: block;
+  width: 51px;
+  height: 31px;
+  border-radius: 999px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16);
+  font-size: 0.8125rem;
+  transform: translateX(var(--thumb-x));
+  transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.5, 1),
+              width 0.2s var(--ease);
+}
+
+.switch-thumb::before {
+  content: var(--icon);
+}
+
+/* Press feedback: the thumb stretches toward the centre, like iOS */
+.switch:active .switch-thumb {
+  width: 33px;
+  transform: translateX(calc(var(--thumb-x) + var(--press-shift)));
+}
+
+#theme-toggle:focus-visible ~ .page .switch {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   Content
+   ========================================================= */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.375rem 5rem;
+}
+
+.hero {
+  padding: clamp(4rem, 12vw, 8rem) 0 clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  animation: rise 0.9s var(--ease) both;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-optical-sizing: auto;
+}
+
+.lede {
+  max-width: 30rem;
+  margin: 1.25rem auto 0;
+  color: var(--secondary);
+  font-size: clamp(1.3125rem, 3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Bio card: secondary text, key phrases in full colour */
+.bio {
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--secondary);
+  font-size: clamp(1.0625rem, 2.2vw, 1.1875rem);
+  line-height: 1.6;
+  animation: rise 0.9s 0.12s var(--ease) both;
+  transition: background-color 0.4s var(--ease);
+}
+
+.bio p {
+  margin: 0 0 1.1em;
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+.bio strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Link pills */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  animation: rise 0.9s 0.24s var(--ease) both;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.375rem;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
+              color 0.2s var(--ease), background-color 0.4s var(--ease);
+}
+
+.links .icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.links a:hover {
+  color: var(--accent);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Instant press feedback */
+.links a:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.links a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+footer {
+  padding: 1.5rem 1.375rem 2rem;
+  border-top: 1px solid var(--hairline);
+  color: var(--secondary);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   Accessibility preferences
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .bio,
+  .links {
+    animation: none;
+  }
+
+  .switch-thumb,
+  .links a {
+    transition: none;
+  }
+
+  .links a:hover,
+  .links a:active {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .bio,
+  .links a {
+    box-shadow: none;
+    border: 1px solid var(--text);
+  }
+}
